@@ -1,0 +1,588 @@
+1. Display Name of the salesperson, customer name and amount of sales.
+mysql> DESC salesperson;
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| SID   | int         | YES  |     | NULL    |       |
+| SNAME | varchar(10) | YES  |     | NULL    |       |
++-------+-------------+------+-----+---------+-------+
+2 rows in set (0.04 sec)
+
+
+  
+2. List employee name and name of managers. 
+mysql> SELECT
+    ->     e.ename AS employee_name,
+    ->     m.ename AS manager_name
+    -> FROM emp e
+    -> LEFT JOIN emp m
+    ->     ON e.mgr = m.empno;
++---------------+--------------+
+| employee_name | manager_name |
++---------------+--------------+
+| GITA          | GRASS        |
+| VRUSHALI      | GRASS        |
+| SHARMIN       | GRASS        |
+| BANDISH       | GRASS        |
+| SMITH         | FORD         |
+| AARAV         | FORD         |
+| THOMAS        | GRASS        |
+| ALLEN         | BLAKE        |
+| WARD          | BLAKE        |
+| JONES         | KING         |
+| MARTIN        | BLAKE        |
+| BLAKE         | KING         |
+| CLARK         | KING         |
+| SCOTT         | JONES        |
+| KING          | NULL         |
+| FRED          | KING         |
+| TURNER        | BLAKE        |
+| ADAMS         | SCOTT        |
+| Ruhan         | Ruhan        |
+| Neel          | KING         |
+| JAMES         | BLAKE        |
+| FORD          | JONES        |
+| HOFFMAN       | JONES        |
+| GRASS         | HOFFMAN      |
+| MILLER        | CLARK        |
+| AARUSH        | FORD         |
+| ALEX          | BLAKE        |
+| NATASHA       | GRASS        |
+| SANGITA       | GRASS        |
+| SUPRIYA       | GRASS        |
++---------------+--------------+
+30 rows in set (0.00 sec)
+
+
+
+
+3. Display details of all departments and the corresponding employees 
+mysql> SELECT
+    ->     d.deptno,
+    ->     d.dname,
+    ->     d.loc,
+    ->     e.empno,
+    ->     e.ename,
+    ->     e.job,
+    ->     e.sal
+    -> FROM dept d
+    -> LEFT JOIN emp e
+    ->     ON d.deptno = e.deptno;
++--------+------------+----------+-------+----------+---------------------+------+
+| deptno | dname      | loc      | empno | ename    | job                 | sal  |
++--------+------------+----------+-------+----------+---------------------+------+
+|     10 | ACCOUNTING | NEW YORK |  7415 | AARAV    | CLERK               | 3350 |
+|     10 | ACCOUNTING | NEW YORK |  7421 | THOMAS   | CLERK               | 1750 |
+|     10 | ACCOUNTING | NEW YORK |  7782 | CLARK    | MANAGER             | 2450 |
+|     10 | ACCOUNTING | NEW YORK |  7839 | KING     | PRESIDENT           | 5000 |
+|     10 | ACCOUNTING | NEW YORK |  7934 | MILLER   | CLERK               | 1300 |
+|     20 | RESEARCH   | DALLAS   |  6473 | SHARMIN  | Public Relation     | 1750 |
+|     20 | RESEARCH   | DALLAS   |  6781 | BANDISH  | Public Relation     | 1750 |
+|     20 | RESEARCH   | DALLAS   |  7369 | SMITH    | CLERK               |  800 |
+|     20 | RESEARCH   | DALLAS   |  7566 | JONES    | MANAGER             | 2975 |
+|     20 | RESEARCH   | DALLAS   |  7788 | SCOTT    | ANALYST             | 3000 |
+|     20 | RESEARCH   | DALLAS   |  7840 | FRED     | vice PRESIDENT      | 5000 |
+|     20 | RESEARCH   | DALLAS   |  7876 | ADAMS    | CLERK               | 1100 |
+|     20 | RESEARCH   | DALLAS   |  7902 | FORD     | ANALYST             | 3000 |
+|     30 | SALES      | CHICAGO  |  6001 | GITA     | Compliance officers | 1750 |
+|     30 | SALES      | CHICAGO  |  7499 | ALLEN    | SALESMAN            | 1600 |
+|     30 | SALES      | CHICAGO  |  7521 | WARD     | SALESMAN            | 1250 |
+|     30 | SALES      | CHICAGO  |  7654 | MARTIN   | SALESMAN            | 1250 |
+|     30 | SALES      | CHICAGO  |  7698 | BLAKE    | MANAGER             | 2850 |
+|     30 | SALES      | CHICAGO  |  7844 | TURNER   | SALESMAN            | 1500 |
+|     30 | SALES      | CHICAGO  |  7900 | JAMES    | CLERK               |  950 |
+|     30 | SALES      | CHICAGO  |  7919 | HOFFMAN  | MANAGER             | 4150 |
+|     30 | SALES      | CHICAGO  |  7920 | GRASS    | SALESMAN            | 2575 |
+|     30 | SALES      | CHICAGO  |  7945 | AARUSH   | SALESMAN            | 1350 |
+|     30 | SALES      | CHICAGO  |  7949 | ALEX     | MANAGER             | 1250 |
+|     30 | SALES      | CHICAGO  |  8433 | NATASHA  | CLERK               | 1750 |
+|     40 | OPERATIONS | BOSTON   |  NULL | NULL     | NULL                | NULL |
+|     50 | HR         | PUNE     |  6129 | VRUSHALI | Compliance officers | 1750 |
+|     50 | HR         | PUNE     |  9400 | SANGITA  | Compliance officers | 1750 |
+|     50 | HR         | PUNE     |  9473 | SUPRIYA  | ANALYST             | 1750 |
+|     60 | IT         | BARODA   |  7888 | Ruhan    | Network             | 2000 |
+|     60 | IT         | BARODA   |  7889 | Neel     | vice PRESIDENT      | 1000 |
++--------+------------+----------+-------+----------+---------------------+------+
+31 rows in set (0.00 sec)
+
+
+ 
+4. Display all customer names with their order details (order number and ship date)  for the orders shipped in 1987.
+mysql> DESC customer;
++-------------+-------------+------+-----+---------+-------+
+| Field       | Type        | Null | Key | Default | Extra |
++-------------+-------------+------+-----+---------+-------+
+| CUSTID      | int         | NO   | PRI | NULL    |       |
+| NAME        | varchar(45) | YES  |     | NULL    |       |
+| ADDRESS     | varchar(40) | YES  |     | NULL    |       |
+| CITY        | varchar(30) | YES  |     | NULL    |       |
+| STATE       | varchar(2)  | YES  |     | NULL    |       |
+| ZIP         | varchar(9)  | YES  |     | NULL    |       |
+| AREA        | int         | YES  |     | NULL    |       |
+| PHONE       | varchar(9)  | YES  |     | NULL    |       |
+| REPID       | int         | NO   |     | NULL    |       |
+| CREDITLIMIT | float(9,2)  | YES  |     | NULL    |       |
+| COMMENTS    | text        | YES  |     | NULL    |       |
++-------------+-------------+------+-----+---------+-------+
+11 rows in set (0.00 sec)
+
+
+
+5. Display salesman names and names of customers they are dealing with. 
+mysql> SHOW TABLES;
++---------------------+
+| Tables_in_dbo       |
++---------------------+
+| a                   |
+| activity            |
+| agent               |
+| airline_seats       |
+| andor               |
+| atm                 |
+| b                   |
+| bank                |
+| bankloan            |
+| batch_schedule      |
+| betweensalary       |
+| bitwise             |
+| blanktablea         |
+| blanktableb         |
+| blog                |
+| bonus               |
+| books               |
+| brands              |
+| bus_stops           |
+| cafe                |
+| candidate           |
+| cardpayments        |
+| cars                |
+| cashpayments        |
+| categories          |
+| category            |
+| city                |
+| classandsubjects    |
+| client              |
+| cnumbers            |
+| coalesce            |
+| comments            |
+| company             |
+| countnulls          |
+| countnumbers        |
+| cricketwinnerteam   |
+| customer            |
+| customers           |
+| demodept1           |
+| demodept2           |
+| dept                |
+| dept1               |
+| dhl                 |
+| docs                |
+| doctor              |
+| doctorvisits        |
+| dummy               |
+| duplicate           |
+| emp                 |
+| emp1                |
+| emp2                |
+| emp_attendance      |
+| emp_cards           |
+| emp_phone           |
+| empj                |
+| envelope            |
+| facebook            |
+| fedex               |
+| food                |
+| food_category_tags  |
+| food_items          |
+| fromstoreorders     |
+| fruits              |
+| fullname            |
+| hall_ticket         |
+| hobby               |
+| ipl                 |
+| item                |
+| job_list            |
+| key_parts           |
+| labtestlist         |
+| leading_zeroes      |
+| leadtable           |
+| licence             |
+| linkedin            |
+| location            |
+| managers            |
+| mass_table          |
+| medicinelist        |
+| menucard            |
+| missingnumbers      |
+| nearest             |
+| new                 |
+| newbooks            |
+| null1               |
+| null2               |
+| nullif              |
+| numberstring        |
+| onlineorders        |
+| ord                 |
+| order1              |
+| order_items         |
+| orderdetails        |
+| orders              |
+| overlapping_dates   |
+| overtime            |
+| patient             |
+| phonecall           |
+| pivot_table         |
+| plumber             |
+| plumber_service_map |
+| points              |
+| population          |
+| price               |
+| product             |
+| product_sales       |
+| products            |
+| pune_metro_stations |
+| quarterly_revenue   |
+| r                   |
+| r1                  |
+| r2                  |
+| races               |
+| regexpr             |
+| repeatingnumbers    |
+| replacedept         |
+| reservations        |
+| revenue             |
+| rockets             |
+| room_assigned       |
+| room_staff          |
+| rooms               |
+| runners             |
+| runningserver       |
+| sales               |
+| sales1              |
+| sales_channel       |
+| salespeople         |
+| salesperson         |
+| salgrade            |
+| security            |
+| server              |
+| service             |
+| seta                |
+| setb                |
+| shop                |
+| softdrink           |
+| sort                |
+| sourcecity          |
+| sourcenames         |
+| stadium             |
+| stages              |
+| states              |
+| station             |
+| status              |
+| stocks              |
+| stringnumber        |
+| student             |
+| swapcity            |
+| tablea              |
+| tableaa             |
+| tableb              |
+| tablebb             |
+| targetcity          |
+| targetnames         |
+| tasks               |
+| teams               |
+| temp1               |
+| trainers            |
+| trains              |
+| traintimetable      |
+| transactions        |
+| unpivot_table       |
+| ups                 |
+| vote_response       |
+| votes               |
+| warehouse           |
+| x                   |
+| year_of_service     |
+| yearly_revenue      |
+| years               |
+| z                   |
++---------------------+
+172 rows in set (0.04 sec)
+
+
+
+
+6. Display salesman who did not earn commission, with customer names whom they  are dealing with.
+mysql> SHOW TABLES;
++---------------------+
+| Tables_in_dbo       |
++---------------------+
+| a                   |
+| activity            |
+| agent               |
+| airline_seats       |
+| andor               |
+| atm                 |
+| b                   |
+| bank                |
+| bankloan            |
+| batch_schedule      |
+| betweensalary       |
+| bitwise             |
+| blanktablea         |
+| blanktableb         |
+| blog                |
+| bonus               |
+| books               |
+| brands              |
+| bus_stops           |
+| cafe                |
+| candidate           |
+| cardpayments        |
+| cars                |
+| cashpayments        |
+| categories          |
+| category            |
+| city                |
+| classandsubjects    |
+| client              |
+| cnumbers            |
+| coalesce            |
+| comments            |
+| company             |
+| countnulls          |
+| countnumbers        |
+| cricketwinnerteam   |
+| customer            |
+| customers           |
+| demodept1           |
+| demodept2           |
+| dept                |
+| dept1               |
+| dhl                 |
+| docs                |
+| doctor              |
+| doctorvisits        |
+| dummy               |
+| duplicate           |
+| emp                 |
+| emp1                |
+| emp2                |
+| emp_attendance      |
+| emp_cards           |
+| emp_phone           |
+| empj                |
+| envelope            |
+| facebook            |
+| fedex               |
+| food                |
+| food_category_tags  |
+| food_items          |
+| fromstoreorders     |
+| fruits              |
+| fullname            |
+| hall_ticket         |
+| hobby               |
+| ipl                 |
+| item                |
+| job_list            |
+| key_parts           |
+| labtestlist         |
+| leading_zeroes      |
+| leadtable           |
+| licence             |
+| linkedin            |
+| location            |
+| managers            |
+| mass_table          |
+| medicinelist        |
+| menucard            |
+| missingnumbers      |
+| nearest             |
+| new                 |
+| newbooks            |
+| null1               |
+| null2               |
+| nullif              |
+| numberstring        |
+| onlineorders        |
+| ord                 |
+| order1              |
+| order_items         |
+| orderdetails        |
+| orders              |
+| overlapping_dates   |
+| overtime            |
+| patient             |
+| phonecall           |
+| pivot_table         |
+| plumber             |
+| plumber_service_map |
+| points              |
+| population          |
+| price               |
+| product             |
+| product_sales       |
+| products            |
+| pune_metro_stations |
+| quarterly_revenue   |
+| r                   |
+| r1                  |
+| r2                  |
+| races               |
+| regexpr             |
+| repeatingnumbers    |
+| replacedept         |
+| reservations        |
+| revenue             |
+| rockets             |
+| room_assigned       |
+| room_staff          |
+| rooms               |
+| runners             |
+| runningserver       |
+| sales               |
+| sales1              |
+| sales_channel       |
+| salespeople         |
+| salesperson         |
+| salgrade            |
+| security            |
+| server              |
+| service             |
+| seta                |
+| setb                |
+| shop                |
+| softdrink           |
+| sort                |
+| sourcecity          |
+| sourcenames         |
+| stadium             |
+| stages              |
+| states              |
+| station             |
+| status              |
+| stocks              |
+| stringnumber        |
+| student             |
+| swapcity            |
+| tablea              |
+| tableaa             |
+| tableb              |
+| tablebb             |
+| targetcity          |
+| targetnames         |
+| tasks               |
+| teams               |
+| temp1               |
+| trainers            |
+| trains              |
+| traintimetable      |
+| transactions        |
+| unpivot_table       |
+| ups                 |
+| vote_response       |
+| votes               |
+| warehouse           |
+| x                   |
+| year_of_service     |
+| yearly_revenue      |
+| years               |
+| z                   |
++---------------------+
+172 rows in set (0.00 sec)
+
+
+
+ 
+7. Display salesman names, salary, commission and their salary grades.
+mysql> SELECT
+    ->     e.ename AS salesman_name,
+    ->     e.sal AS salary,
+    ->     e.comm AS commission,
+    ->     s.grade
+    -> FROM emp e
+    -> JOIN salgrade s
+    ->     ON e.sal BETWEEN s.losal AND s.hisal
+    -> WHERE e.job = 'SALESMAN';
++---------------+--------+------------+-------+
+| salesman_name | salary | commission | grade |
++---------------+--------+------------+-------+
+| AARUSH        |   1350 |       2700 |     2 |
+| MARTIN        |   1250 |       1400 |     2 |
+| WARD          |   1250 |        500 |     2 |
+| TURNER        |   1500 |          0 |     3 |
+| ALLEN         |   1600 |        300 |     3 |
+| GRASS         |   2575 |       2700 |     4 |
++---------------+--------+------------+-------+
+6 rows in set (0.00 sec)
+
+
+ 
+8. Display all Tennis products and their price details (standard and minimum price). 
+mysql> DESC product;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| PRODID  | int         | NO   | PRI | NULL    |       |
+| DESCRIP | varchar(30) | YES  |     | NULL    |       |
+| PRICE   | int         | YES  |     | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+
+
+9. Display the products purchased by either JOCKSPORTS (customer number 100) or  JUST TENNIS (customer number 103) or both of them. 
+mysql> DESC product;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| PRODID  | int         | NO   | PRI | NULL    |       |
+| DESCRIP | varchar(30) | YES  |     | NULL    |       |
+| PRICE   | int         | YES  |     | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+
+
+10.Display the department name, and salary of any employee whose salary and  commission matches both the salary and commission of any employee in DALLAS. 
+mysql> SELECT
+    ->     d.dname,
+    ->     e.sal,
+    ->     e.comm
+    -> FROM emp e
+    -> JOIN dept d
+    ->     ON e.deptno = d.deptno
+    -> WHERE (e.sal, e.comm) IN (
+    ->     SELECT
+    ->         e2.sal,
+    ->         e2.comm
+    ->     FROM emp e2
+    ->     JOIN dept d2
+    ->         ON e2.deptno = d2.deptno
+    ->     WHERE d2.loc = 'DALLAS'
+    -> );
+Empty set (0.05 sec)
+
+
+
+11. List out the common jobs in Research and Accounting Departments in ascending  order.
+mysql> SELECT DISTINCT job
+    -> FROM emp
+    -> WHERE deptno = (
+    ->     SELECT deptno FROM dept WHERE dname = 'RESEARCH'
+    -> )
+    -> AND job IN (
+    ->     SELECT job
+    ->     FROM emp
+    ->     WHERE deptno = (
+    ->         SELECT deptno FROM dept WHERE dname = 'ACCOUNTING'
+    ->     )
+    -> )
+    -> ORDER BY job ASC;
++---------+
+| job     |
++---------+
+| CLERK   |
+| MANAGER |
++---------+
+2 rows in set (0.03 sec) 
